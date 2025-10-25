@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: linebot-dropbox
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn linebot_dropbox:app
+    envVars:
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        generateValue: false
+      - key: LINE_CHANNEL_SECRET
+        generateValue: false
+      - key: DROPBOX_ACCESS_TOKEN
+        generateValue: false
+      - key: DROPBOX_FOLDER
+        value: /LineBot_Files
